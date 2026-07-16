@@ -400,7 +400,7 @@ class ContentTypeFilter(URLFilter):
         # Pre-compute extension map for allowed types
         self._ext_map = frozenset(
             ext
-            for ext, mime in self._MIME_MAP.items()
+            for ext, mime in ext_map.items()
             if any(allowed in mime for allowed in self.allowed_types)
         )
 

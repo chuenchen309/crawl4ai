@@ -73,3 +73,15 @@ class TestContentTypeFilter:
     def test_extract_extension(self, url, expected_extension):
         # Test the static method directly
         assert ContentTypeFilter._extract_extension(url) == expected_extension
+
+    def test_custom_ext_map_overrides_default(self):
+        # A custom ext_map that maps ".foo" to "application/x-custom" instead
+        # of the default mapping. Since "foo" is not in the default
+        # _MIME_MAP, a filter allowing only "text/html" must accept a
+        # ".foo" URL when a custom ext_map declares it as "text/html".
+        custom_ext_map = {"foo": "text/html"}
+        content_filter = ContentTypeFilter(
+            allowed_types=["text/html"],
+            ext_map=custom_ext_map,
+        )
+        assert content_filter.apply("http://example.com/page.foo") is True
